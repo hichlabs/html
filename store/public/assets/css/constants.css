@@ -1,0 +1,9 @@
+:export {
+  font_family: 'Inter', "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font_size: 13px;
+  font_color: #e0e6ed;
+  primary_color: #00d4aa;
+  dark_color: #0a1628;
+  light_color: #00e6b8;
+  menu_top: 60px;
+  menu_left: 215px; }

@@ -1,0 +1,161 @@
+/* =============================================================================
+   PNETLab Modern Dark Theme — ebs.css
+   ============================================================================= */
+
+#lab-viewport-hover {
+    position: absolute;
+    bottom: 0;
+    top: 0;
+    left: 40px;
+    right: 0;
+}
+
+#editor {
+    position: relative;
+    width: 100%;
+    display:none;
+}
+
+.config-list  ul {
+    line-height: 27px !important;
+}
+
+/* --- Toggle Switch --- */
+
+.checkbox-switch {
+    position: relative;
+    display: inline-block;
+    width: 58px;
+    height: 23px;
+    border-radius: 12px;
+    border: 1px solid #1e3048;
+    margin-bottom: 0 !important;
+    background: #0a1628;
+}
+
+/* Hide default HTML checkbox */
+.checkbox-switch input {display:none;}
+
+/* The slider */
+.checkbox-slider-off, checkbox-slider-on {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 12px;
+    background-color: #111d2e;
+    -webkit-transition: .3s;
+    transition: .3s;
+}
+
+.checkbox-slider-off:before {
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    position: absolute;
+    border-radius: 10px 4px 4px 10px;
+    content: "OFF";
+    color: white;
+    line-height: 21px;
+    padding: 0 0 0 0;
+    vertical-align: -100%;
+    height: 21px;
+    width: 30px;
+    background: linear-gradient(135deg, #ff6b6b, #e53935);
+    -webkit-transition: .3s;
+    transition: .3s;
+    font-family: 'Inter', sans-serif;
+}
+
+
+.checkbox-slider-on:before {
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    position: absolute;
+    border-radius: 10px 4px 4px 10px;
+    content: "ON";
+    color: white;
+    line-height: 21px;
+    padding: 0 0 0 0;
+    vertical-align: -100%;
+    height: 21px;
+    width: 30px;
+    background: linear-gradient(135deg, #ff6b6b, #e53935);
+    -webkit-transition: .3s;
+    transition: .3s;
+    font-family: 'Inter', sans-serif;
+}
+
+input:checked + .checkbox-slider-off,
+input:checked + .checkbox-slider-on {
+    background-color: #111d2e;
+}
+
+input:checked + .checkbox-slider-off:before,
+input:checked + .checkbox-slider-on:before {
+    background: linear-gradient(135deg, #00e68a, #00c853);
+    border-radius: 4px 10px 10px 4px;
+}
+
+input:disabled + .checkbox-slider-off:before,
+input:disabled + .checkbox-slider-on:before {
+    background: #2a3a4e;
+}
+
+input:disabled + .checkbox-slider-off,
+input:disabled + .checkbox-slider-on {
+    background-color: #0a1628;
+}
+
+input:focus + .checkbox-slider-off,
+input:focus + .checkbox-slider-on {
+    box-shadow: 0 0 4px rgba(0, 212, 170, 0.3);
+}
+
+input:checked + .checkbox-slider-off:before,
+input:checked + .checkbox-slider-on:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+
+ul.dropdown-menu.inner {
+    z-index: 1000;
+    background: #111d2e;
+}
+.mlr-10 {
+    margin-left: 10px;
+    margin-right: 10px;
+    color: #00d4aa;
+}
+
+.editor-hint {
+    color: #ffb74d;
+}
+
+.absolute-right {
+    position: absolute;
+    right: 0px;
+    padding-right: 3px;
+    padding-left: 3px;
+    height: 18px;
+    background-color: rgba(17, 29, 46, 0.9);
+}
+.tg-flash {
+    top: -7px;
+}
+
+.config-line {
+    margin-top: 0;margin-bottom: 5px
+}
+.switch-align {
+    margin-bottom: -6px !important
+}
+
+.configs-align {
+    margin-top: 6px;
+    margin-bottom: 6px;
+}
