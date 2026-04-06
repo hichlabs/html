@@ -1,134 +1,230 @@
 /* =============================================================================
-   PNETLab Modern Dark Theme — Login Page (main.css)
+   PNETLab — Ops Center Theme — Login Page
    ============================================================================= */
 
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg:           #0d1117;
+  --bg-card:      #141c13;
+  --bg-input:     #0a100a;
+  --accent:       #00c47a;
+  --accent-dim:   rgba(0, 196, 122, 0.12);
+  --accent-glow:  rgba(0, 196, 122, 0.25);
+  --border:       rgba(0, 196, 122, 0.1);
+  --border-dim:   rgba(255, 255, 255, 0.05);
+  --text:         #e2ebe2;
+  --text-muted:   #6a7e6a;
+  --text-dim:     #3d4d3d;
+  --danger:       #dc4040;
+  --font-sans:    'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'Space Mono', 'Courier New', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
 body {
-	font-family: 'Inter', Arial, Helvetica, sans-serif;
-	background: #0a1220;
-	color: #e0e6ed;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
 }
 
-form {
-	background: rgba(15, 25, 40, 0.85);
-	backdrop-filter: blur(20px);
-	-webkit-backdrop-filter: blur(20px);
-	padding: 30px;
-	border-radius: 16px;
-	border: 1px solid rgba(0, 212, 170, 0.12);
-	box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 80px rgba(0, 212, 170, 0.04);
-}
-
-input[type=text], input[type=password] {
-	width: 100%;
-	padding: 14px 20px;
-	margin: 8px 0;
-	display: inline-block;
-	border: 1px solid #1e3048;
-	box-sizing: border-box;
-	background: rgba(10, 22, 40, 0.8);
-	color: #e0e6ed;
-	border-radius: 10px;
-	font-family: 'Inter', sans-serif;
-	font-size: 14px;
-	transition: all 0.3s ease;
-}
-
-input[type=text]:focus, input[type=password]:focus {
-	border-color: #00d4aa;
-	box-shadow: 0 0 15px rgba(0, 212, 170, 0.15);
-	outline: none;
-}
-
-input[type=text]::placeholder, input[type=password]::placeholder {
-	color: #4a5a6e;
-	font-weight: 400;
-}
-
-.button_login {
-	background: linear-gradient(135deg, #00d4aa, #0097a7);
-	color: white;
-	padding: 14px 20px;
-	margin: 12px 0;
-	border: none;
-	cursor: pointer;
-	width: 160px;
-	border-radius: 10px;
-	font-family: 'Inter', sans-serif;
-	font-weight: 600;
-	font-size: 14px;
-	text-transform: uppercase;
-	letter-spacing: 0.5px;
-	transition: all 0.3s ease;
-	box-shadow: 0 4px 15px rgba(0, 212, 170, 0.2);
-}
-
-.button_login:hover {
-	box-shadow: 0 6px 25px rgba(0, 212, 170, 0.35);
-	transform: translateY(-1px);
-	background: linear-gradient(135deg, #00e6b8, #00acc1);
-}
-
-button:hover {
-	opacity: 0.9;
-}
-
-.cancelbtn {
-	width: auto;
-	padding: 10px 18px;
-	background: linear-gradient(135deg, #ff6b6b, #e53935);
-	border: none;
-	border-radius: 10px;
-	color: white;
-	font-weight: 600;
-}
-
-.imgcontainer {
-	text-align: center;
-	margin: 24px 0 12px 0;
-}
-
-img.avatar {
-	width: 40%;
-	border-radius: 50%;
-	border: 3px solid rgba(0, 212, 170, 0.2);
-	box-shadow: 0 0 30px rgba(0, 212, 170, 0.1);
-}
-
-.container {
-	max-width: 400px;
-}
-
-span.psw {
-	float: right;
-	padding-top: 20px;
-	color: #7a8a9e;
-}
-
-/* Change styles for span and cancel button on extra small screens */
-@media screen and (max-width: 300px) {
-	span.psw {
-		display: block;
-		float: none;
-	}
-	.cancelbtn {
-		width: 100%;
-	}
+/* ── Scanline overlay for terminal feel ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
 }
 
 .background {
-	position: fixed;
-	top: 0px;
-	left: 0px;
-	right: 0px;
-	bottom: 0px;
-	background-repeat: no-repeat;
-	background-size: cover;
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(0, 196, 122, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(0, 196, 122, 0.03) 0%, transparent 50%),
+    var(--bg);
+  z-index: 0;
 }
+
 .background_cover {
-	position: fixed;
-	top: 0px;
-	left: 0px;
-	right: 0px;
-	bottom: 0px;
-	background: linear-gradient(135deg, rgba(10, 18, 32, 0.92), rgba(13, 27, 42, 0.88));
+  display: none;
+}
+
+/* ── Login box ── */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 400px;
+  width: 100%;
+}
+
+form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 36px 32px 28px;
+  box-shadow:
+    0 0 0 1px rgba(0, 196, 122, 0.05),
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(0, 196, 122, 0.05);
+  position: relative;
+}
+
+/* corner accent */
+form::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent) 0%, transparent 100%);
+  border-radius: 4px 0 0 4px;
+}
+
+/* ── Logo / header ── */
+.imgcontainer {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+img.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  padding: 2px;
+  filter: brightness(0.9);
+}
+
+/* System label above form */
+.imgcontainer::after {
+  content: 'NETWORK OPS CENTER';
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+
+/* ── Inputs ── */
+input[type=text],
+input[type=password] {
+  width: 100%;
+  padding: 11px 14px;
+  margin: 6px 0 14px;
+  display: block;
+  background: var(--bg-input);
+  border: 1px solid var(--border-dim);
+  border-radius: 3px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+input[type=text]:focus,
+input[type=password]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+input[type=text]::placeholder,
+input[type=password]::placeholder {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+/* ── Login button ── */
+.button_login {
+  background: var(--accent);
+  color: #000;
+  padding: 12px 24px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.button_login:hover {
+  background: #00d984;
+  box-shadow: 0 0 24px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.button_login:active {
+  transform: translateY(0);
+}
+
+/* ── Cancel / secondary button ── */
+.cancelbtn {
+  width: auto;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--border-dim);
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.cancelbtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Password link ── */
+span.psw {
+  float: right;
+  padding-top: 14px;
+  font-size: 12px;
+}
+
+span.psw a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+span.psw a:hover {
+  color: var(--accent);
+}
+
+/* ── Version footer ── */
+.login-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+@media screen and (max-width: 300px) {
+  span.psw { display: block; float: none; }
+  .cancelbtn { width: 100%; }
 }

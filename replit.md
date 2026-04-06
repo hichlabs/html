@@ -54,6 +54,23 @@ The startup script `start.sh`:
 3. Creates `pnetlab_db` database and `pnetlab` user
 4. Starts PHP built-in server on `0.0.0.0:5000`
 
+## UI Theme — Ops Center
+
+The frontend uses a consistent "Network Ops Center" dark theme across all pages:
+
+| Token | Value |
+|-------|-------|
+| Primary background | `#0d1117` |
+| Card/surface | `#141c13` / `#111916` |
+| Sidebar bg | `#0b0e0b` |
+| Accent green | `#00c47a` |
+| Monospace font | Space Mono |
+| Sans-serif font | Space Grotesk |
+
+Fonts are loaded from Google Fonts. All color tokens are defined as CSS custom properties (`--accent`, `--bg`, `--bg-card`, etc.) at the `:root` level in each stylesheet.
+
+A visual preview of all three pages is available at `/preview.html`.
+
 ## Important Notes
 
 - The `/opt/unetlab` path is hardcoded throughout but is read-only in Replit. A custom `includes/config.php` can override constants before `init.php` processes them.
